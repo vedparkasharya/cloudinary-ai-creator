@@ -1,73 +1,184 @@
-# React + TypeScript + Vite
+# Cloudinary AI Creator Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A powerful, human-designed AI assistant that combines all three Cloudinary Skills Pack capabilities into one beautiful, intuitive interface. Built for the **Cloudinary June Mini-Hackathon 2025**.
 
-Currently, two official plugins are available:
+## What It Does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This application integrates three powerful tools powered by the Cloudinary Skills Pack:
 
-## React Compiler
+### 1. Docs Q&A (`cloudinary-docs`)
+Ask anything about Cloudinary in natural language — uploads, transformations, optimization, React SDK setup — and get accurate, documentation-backed answers instantly.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Features:**
+- Natural language Q&A
+- Voice input (Speech Recognition API)
+- Text-to-Speech responses
+- One-click copy answers
+- Quick suggestion prompts
 
-## Expanding the ESLint configuration
+### 2. Transformation URL Generator (`cloudinary-transformations`)
+Upload an image, describe what you want in plain English (e.g., "Make this cinematic with warm golden tones"), and get a production-ready Cloudinary transformation URL.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Features:**
+- Drag & drop image upload
+- Natural language transformation prompts
+- Live preview (before/after)
+- URL history
+- One-click copy
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 3. React Code Generator (`cloudinary-react`)
+Describe the React component you need (e.g., "Create an image gallery with lazy loading"), and get production-ready code using the correct Cloudinary React SDK patterns.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Features:**
+- Natural language to React code
+- Correct SDK imports and usage
+- Copy to clipboard
+- Regenerate variations
+- SDK info panel
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Tech Stack
+
+- **React 19** + TypeScript + Vite
+- **Tailwind CSS** + shadcn/ui components
+- **Lucide React** icons
+- **Web Speech API** (voice input & text-to-speech)
+- **Cloudinary Skills Pack** (all 3 skills)
+
+---
+
+## Environment Variables
+
+No environment variables are required to run the basic application. However, to connect with **real Cloudinary APIs** and unlock full functionality, add these to your `.env` file:
+
+### For Cloudinary Uploads (Transformation Generator)
+
+```env
+# Your Cloudinary cloud name (required for uploads)
+VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
+
+# Upload preset for unsigned uploads (required for the upload feature)
+VITE_CLOUDINARY_UPLOAD_PRESET=your_upload_preset
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### For Cloudinary API (Docs Q&A + Transformations)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+# Cloudinary API credentials (for advanced features)
+VITE_CLOUDINARY_API_KEY=your_api_key
+VITE_CLOUDINARY_API_SECRET=your_api_secret
 ```
+
+### For AI Responses (Optional - uses mock responses by default)
+
+```env
+# If you want to use a real LLM for responses instead of mock data
+VITE_OPENAI_API_KEY=your_openai_api_key
+
+# Or any other AI provider
+VITE_ANTHROPIC_API_KEY=your_anthropic_api_key
+```
+
+### For Analytics (Optional)
+
+```env
+# Google Analytics
+VITE_GA_TRACKING_ID=your_ga_id
+```
+
+---
+
+## How to Get Cloudinary Credentials
+
+1. **Sign up** at [cloudinary.com](https://cloudinary.com) (free tier available)
+2. Go to your **Dashboard** to find:
+   - Cloud Name
+   - API Key
+   - API Secret
+3. For uploads, create an **Upload Preset** in Settings > Upload
+
+---
+
+## Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/cloudinary-ai-creator.git
+cd cloudinary-ai-creator
+
+# Install dependencies
+npm install
+
+# Create environment file (optional - see above)
+cp .env.example .env
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+---
+
+## Deploy to Vercel
+
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel --prod
+```
+
+Or connect your GitHub repo to Vercel for automatic deployments.
+
+---
+
+## Project Structure
+
+```
+cloudinary-ai-creator/
+  src/
+    App.tsx          # Main app with Landing Page + Dashboard
+    index.css        # Warm, human-designed theme styles
+    main.tsx         # Entry point
+  public/
+    hero-human.jpg   # Hero section image
+    human-2.jpg      # Testimonial image
+    team.jpg         # Team section image
+  dist/              # Production build
+  README.md
+  package.json
+```
+
+---
+
+## Skills Pack Used
+
+This project uses all three skills from the Cloudinary Skills Pack:
+
+- [cloudinary-docs](https://github.com/CloudinaryLtd/cloudinary-skills-pack) - Documentation Q&A
+- [cloudinary-transformations](https://github.com/CloudinaryLtd/cloudinary-skills-pack) - Natural language to transformation URLs
+- [cloudinary-react](https://github.com/CloudinaryLtd/cloudinary-skills-pack) - React SDK code generation
+
+---
+
+## Hackathon Submission
+
+- **Event:** Cloudinary Creators Community June Mini-Hack
+- **Date:** June 2025
+- **Skills Used:** All 3 (cloudinary-docs, cloudinary-transformations, cloudinary-react)
+- **Live Demo:** [Your Vercel URL]
+- **GitHub Repo:** [Your GitHub URL]
+
+---
+
+## License
+
+MIT
+
+---
+
+Built with care for the Cloudinary community.
